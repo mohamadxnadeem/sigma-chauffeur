@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import ChauffeurDetailView from "../../../components/sections/chauffeur-services/ChauffeurDetailView";
 import { SIGMA_API_BASE } from "../../../lib/api";
 import { brand } from "@/lib/brand";
+import { jsonLdString } from "@/lib/jsonLd";
 
 // ─────────────────────────────────────────────
 // TYPES
@@ -463,7 +464,7 @@ export default async function ChauffeurServiceDetailPage({ params }: PageProps) 
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(structuredData) }}
       />
       {/*
         IMPORTANT: Pass keyword down to ChauffeurDetailView
