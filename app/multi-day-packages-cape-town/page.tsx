@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import MultiDayPage from "../../components/sections/multi-day/MultiDayPage";
 import { SIGMA_API_BASE } from "../../lib/api";
 import { brand } from "@/lib/brand";
+import { jsonLdString } from "@/lib/jsonLd";
 
 const SITE_URL = "https://sigmachauffeur.vip";
 
@@ -278,7 +279,7 @@ export default async function MultiDayPackagesRoute() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: jsonLdString(structuredData),
         }}
       />
       <MultiDayPage vehicles={vehicles} />
